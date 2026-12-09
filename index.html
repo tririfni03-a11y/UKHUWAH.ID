@@ -546,17 +546,39 @@ style="display:none;position:fixed;inset:0;background:rgba(10,35,25,.7);z-index:
       Silakan masuk ke ruang belajar UKHUWAH.ID.
     </p>
 
-    <form onsubmit="event.preventDefault()">
-      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Username</label>
-      <input type="text" placeholder="Masukkan username" required
-      style="width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;margin-bottom:15px">
+    
+<form onsubmit="prosesLogin(event)">
+  <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">
+    Username
+  </label>
+  <input
+    id="loginUsername"
+    type="text"
+    placeholder="Masukkan username"
+    autocomplete="username"
+    required
+    style="width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;margin-bottom:15px"
+  >
 
-      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Password</label>
-      <input type="password" placeholder="Masukkan password" required
-      style="width:100%;padding:13px;border:1px solid var(--border);border-radius:8px">
+  <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">
+    Password
+  </label>
+  <input
+    id="loginPassword"
+    type="password"
+    placeholder="Masukkan password"
+    autocomplete="current-password"
+    required
+    style="width:100%;padding:13px;border:1px solid var(--border);border-radius:8px"
+  >
 
-      <button type="submit" class="btn" style="width:100%;margin-top:18px">Masuk</button>
-    </form>
+  <button type="submit" class="btn" style="width:100%;margin-top:18px">
+    Masuk
+  </button>
+
+  <p id="loginMessage" style="font-size:13px;margin-top:12px"></p>
+</form>
+
 
     <p style="font-size:11px;color:var(--muted);margin-top:13px">
       Tampilan login ini belum terhubung dengan sistem autentikasi.
@@ -565,6 +587,49 @@ style="display:none;position:fixed;inset:0;background:rgba(10,35,25,.7);z-index:
 </div>
 
 <script>
+  
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMiFbtONJR6jN2xtTz6u6ftWAfn6PEwS1GxEuW_rbcEv3yTURUiHjsHV6pEss1hOT6/exec';
+
+function prosesLogin(event) {
+  event.preventDefault();
+
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const message = document.getElementById('loginMessage');
+
+  message.style.color = '#718078';
+  message.textContent = 'Sedang memeriksa akun...';
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify({
+      action: 'login',
+      username: username,
+      password: password
+    })
+  })
+  .then(response => response.json())
+  .then(result => {
+    if (!result.success) {
+      throw new Error(result.message || 'Login gagal.');
+    }
+
+    sessionStorage.setItem('ukhuwahToken', result.token);
+    sessionStorage.setItem('ukhuwahUsername', result.username);
+    sessionStorage.setItem('ukhuwahRole', result.role);
+
+    message.style.color = '#267653';
+    message.textContent = 'Login berhasil.';
+  })
+  .catch(error => {
+    message.style.color = '#c0392b';
+    message.textContent = error.message || 'Terjadi kesalahan.';
+  });
+}
+
 function bukaLogin() {
   document.getElementById('loginModal').style.display = 'flex';
 }
