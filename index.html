@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UKHUWAH.ID | Ruang Kebersamaan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #244b3b;
+      --green2: #376650;
+      --sage: #dce8dc;
+      --cream: #f8f6ef;
+      --gold: #c5a66b;
+      --text: #263b30;
+      --muted: #718077;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: rgba(255,255,255,.94);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 18px #244b3b0d;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--green2); }
+
+    .btn {
+      border: none;
+      background: var(--green);
+      color: white;
+      padding: 12px 23px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: var(--green2); }
+
+    .hero {
+      padding: 85px 7%;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 45px;
+      background: linear-gradient(120deg, #f8f6ef, #e7eee5);
+    }
+
+    .eyebrow {
+      color: var(--green2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.16;
+      color: var(--green);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-art {
+      min-height: 340px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #315b45, #193a2d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      padding: 35px;
+    }
+
+    .hero-art:before, .hero-art:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #ffffff30;
+      border-radius: 50%;
+    }
+
+    .hero-art:before {
+      width: 290px;
+      height: 290px;
+    }
+
+    .hero-art:after {
+      width: 220px;
+      height: 220px;
+    }
+
+    .art-content { position: relative; z-index: 1; }
+
+    .art-symbol { font-size: 70px; margin-bottom: 20px; }
+
+    .art-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    section { padding: 75px 7%; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading small {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--green);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      background: white;
+      padding: 28px;
+      border-radius: 15px;
+      border: 1px solid #e9ece5;
+      transition: .25s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px #244b3b12;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--sage);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 { color: var(--green); margin-bottom: 10px; }
+
+    .feature p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .about {
+      background: #e9eee6;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: auto;
+      color: #65766b;
+      line-height: 2;
+    }
+
+    footer {
+      background: #193a2d;
+      color: #dce8dc;
+      padding: 30px 7%;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #10271dcc;
+      z-index: 30;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      border-radius: 18px;
+      position: relative;
+      box-shadow: 0 20px 70px #0003;
+    }
+
+    .modal-box h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .modal-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 14px 0 7px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce4da;
+      border-radius: 8px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .modal-box input:focus { border-color: var(--green2); }
+
+    .modal-box .btn {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      border: none;
+      background: none;
+      font-size: 25px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    @media(max-width: 800px) {
+      .nav-links a:not(.login-link) { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 55px; }
+      .hero-art { min-height: 260px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 520px) {
+      nav { padding: 16px 5%; }
+      .brand { font-size: 19px; }
+      .hero, section { padding: 55px 6%; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .section-heading h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">UKHUWAH<span>.ID</span></div>
+  <div class="nav-links">
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#layanan">Layanan</a>
+    <button class="btn" onclick="bukaLogin()">Masuk</button>
+  </div>
+</nav>
+
+<header class="hero" id="beranda">
+  <div>
+    <div class="eyebrow">RUANG KEBERSAMAAN</div>
+    <h1>Membangun Pertemanan yang Positif dan Bermakna.</h1>
+    <p>
+      UKHUWAH.ID merupakan ruang pembelajaran untuk
+      membangun hubungan pertemanan yang saling menghargai,
+      peduli, dan bebas dari perilaku bullying.
+    </p>
+    <button class="btn" onclick="bukaLogin()">Mulai Belajar</button>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-content">
+      <div class="art-symbol">✦</div>
+      <h2>Berbeda, Bersama, Bermakna</h2>
+      <p style="color:#e2e9e2">Menumbuhkan nilai ukhuwah dalam kehidupan sehari-hari.</p>
+    </div>
+  </div>
+</header>
+
+<section id="tentang" class="about">
+  <div class="section-heading">
+    <small>TENTANG UKHUWAH.ID</small>
+    <h2>Belajar untuk Saling Menghargai</h2>
+  </div>
+  <p>
+    Melalui pembelajaran selama delapan minggu, peserta diajak
+    memahami bullying, membangun empati, mengembangkan komunikasi
+    positif, dan memperkuat nilai ukhuwah dalam lingkungan pertemanan.
+  </p>
+</section>
+
+<section id="layanan">
+  <div class="section-heading">
+    <small>FASILITAS PEMBELAJARAN</small>
+    <h2>Jelajahi Ruang Belajarmu</h2>
+    <p>Satu ruang untuk belajar, bertumbuh, dan saling menguatkan.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon">📚</div>
+      <h3>Pembelajaran</h3>
+      <p>Ikuti program pembelajaran selama delapan minggu.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🗂️</div>
+      <h3>Perpustakaan Materi</h3>
+      <p>Akses materi pembelajaran dalam satu tempat.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📝</div>
+      <h3>Pengumpulan Tugas</h3>
+      <p>Kerjakan dan kumpulkan tugas setiap minggu.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✏️</div>
+      <h3>Kuis Mingguan</h3>
+      <p>Uji pemahaman setelah menyelesaikan tugas.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🌱</div>
+      <h3>Refleksi Diri</h3>
+      <p>Kenali perkembangan dan pengalaman belajarmu.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📈</div>
+      <h3>Progres Belajar</h3>
+      <p>Pantau perjalanan pembelajaranmu.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>UKHUWAH.ID</strong>
+  <p>Ruang Kebersamaan · Membangun Pertemanan Positif</p>
+  <p>© 2026 UKHUWAH.ID</p>
+</footer>
+
+<div class="modal" id="loginModal" onclick="tutupJikaLuar(event)">
+  <div class="modal-box">
+    <button class="close" onclick="tutupLogin()">×</button>
+    <h2>Selamat Datang</h2>
+    <p>Silakan masuk ke ruang belajar UKHUWAH.ID.</p>
+
+    <form onsubmit="event.preventDefault();">
+      <label>Username</label>
+      <input type="text" placeholder="Masukkan username">
+
+      <label>Password</label>
+      <input type="password" placeholder="Masukkan password">
+
+      <button class="btn" type="submit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function bukaLogin() {
+    document.getElementById('loginModal').classList.add('show');
+  }
+
+  function tutupLogin() {
+    document.getElementById('loginModal').classList.remove('show');
+  }
+
+  function tutupJikaLuar(event) {
+    if (event.target.id === 'loginModal') {
+      tutupLogin();
+    }
+  }
+</script>
+
+</body>
+</html>
