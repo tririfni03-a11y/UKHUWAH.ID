@@ -2,623 +2,583 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173F35">
-  <title>UKHUWAH.ID | Ruang Kebersamaan</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UKHUWAH.ID | Ruang Kebersamaan</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --green: #173F35;
-      --green2: #28594A;
-      --sage: #E5EEE9;
-      --cream: #FAF8F1;
-      --gold: #D1B477;
-      --text: #263B30;
-      --muted: #718077;
-      --white: #FFFFFF;
-      --shadow: 0 15px 45px rgba(23,63,53,.09);
-    }
+<style>
+:root {
+  --green-dark: #164B3B;
+  --green: #267653;
+  --green-light: #DCEFE3;
+  --green-soft: #F0F7F2;
+  --gold: #E9B949;
+  --white: #FFFFFF;
+  --text: #253B30;
+  --muted: #718078;
+  --border: #E5ECE7;
+  --shadow: 0 10px 35px rgba(22,75,59,.08);
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.7;
-    }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+button, a {
+  font: inherit;
+}
 
-    button {
-      font-family: inherit;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    .container {
-      width: min(1120px, 88%);
-      margin: auto;
-    }
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
 
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(250,248,241,.95);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(23,63,53,.08);
-    }
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
 
-    .nav-inner {
-      min-height: 78px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
+.nav-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
-    .brand {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: var(--green);
-    }
+.logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green-dark);
+  letter-spacing: -1px;
+}
 
-    .brand span {
-      color: var(--gold);
-    }
+.logo span {
+  color: var(--green);
+}
 
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #53665A;
+}
 
-    .nav-menu a {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      transition: .2s;
-    }
+.nav-links a:hover {
+  color: var(--green);
+}
 
-    .nav-menu a:hover {
-      color: var(--green2);
-    }
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 21px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
 
-    .btn {
-      border: 0;
-      padding: 13px 23px;
-      border-radius: 9px;
-      background: var(--green);
-      color: white;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .25s;
-    }
+.btn:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
 
-    .btn:hover {
-      background: var(--green2);
-      transform: translateY(-2px);
-    }
+.btn-outline {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--green);
-      color: var(--green);
-    }
+.hero {
+  background: linear-gradient(120deg, #F0F7F2 0%, #FFFFFF 60%);
+  padding: 95px 0 85px;
+  overflow: hidden;
+}
 
-    .btn-outline:hover {
-      background: var(--green);
-      color: white;
-    }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+}
 
-    .hero {
-      padding: 95px 0 85px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 90% 10%, rgba(209,180,119,.18), transparent 30%),
-        linear-gradient(130deg, var(--cream), var(--sage));
-    }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 65px;
-    }
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(36px, 5vw, 59px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  color: var(--green-dark);
+  margin-bottom: 22px;
+}
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 14px;
-      border-radius: 30px;
-      background: white;
-      color: var(--green2);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      margin-bottom: 24px;
-    }
+.hero h1 span {
+  color: var(--green);
+}
 
-    .eyebrow span {
-      width: 7px;
-      height: 7px;
-      background: var(--gold);
-      border-radius: 50%;
-    }
+.hero p {
+  color: var(--muted);
+  max-width: 510px;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
 
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(39px, 5vw, 64px);
-      line-height: 1.14;
-      color: var(--green);
-      letter-spacing: -1.5px;
-      margin-bottom: 22px;
-    }
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-    .hero h1 span {
-      color: var(--green2);
-    }
+.hero-visual {
+  min-height: 390px;
+  background: var(--green-dark);
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
 
-    .hero-description {
-      max-width: 510px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.9;
-      margin-bottom: 30px;
-    }
+.visual-circle {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+}
 
-    .hero-actions {
-      display: flex;
-      gap: 13px;
-      flex-wrap: wrap;
-    }
+.visual-circle::before,
+.visual-circle::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+}
 
-    .hero-visual {
-      min-height: 390px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, var(--green2), var(--green));
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px;
-      box-shadow: var(--shadow);
-    }
+.visual-circle::before {
+  inset: 35px;
+}
 
-    .hero-visual::before,
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 50%;
-    }
+.visual-circle::after {
+  inset: 70px;
+}
 
-    .hero-visual::before {
-      width: 330px;
-      height: 330px;
-    }
+.visual-content {
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
 
-    .hero-visual::after {
-      width: 245px;
-      height: 245px;
-    }
+.visual-icon {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 28px;
+  font-size: 49px;
+}
 
-    .visual-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      color: white;
-      max-width: 340px;
-    }
+.visual-content h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
 
-    .visual-icon {
-      font-size: 76px;
-      color: var(--gold);
-      margin-bottom: 15px;
-    }
+.visual-content p {
+  color: #DCEFE3;
+  font-size: 13px;
+  margin: 0;
+}
 
-    .visual-content h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 31px;
-      line-height: 1.3;
-      margin-bottom: 13px;
-    }
+.section {
+  padding: 85px 0;
+}
 
-    .visual-content p {
-      color: #E5EEE9;
-      font-size: 13px;
-    }
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 42px;
+}
 
-    .section {
-      padding: 85px 0;
-    }
+.section-heading small {
+  color: var(--green);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
 
-    .section-heading {
-      max-width: 650px;
-      margin: 0 auto 45px;
-      text-align: center;
-    }
+.section-heading h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.25;
+  color: var(--green-dark);
+  margin: 12px 0;
+}
 
-    .section-heading small {
-      color: var(--green2);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
-    .section-heading h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--green);
-      font-size: clamp(29px, 4vw, 40px);
-      line-height: 1.25;
-      margin: 12px 0;
-    }
+@media(max-width: 760px) {
+  .nav-links {
+    display: none;
+  }
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
+  .hero {
+    padding: 65px 0;
+  }
 
-    @media(max-width: 800px) {
-      .nav-menu {
-        gap: 13px;
-      }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
 
-      .nav-menu a:not(.nav-login) {
-        display: none;
-      }
+  .hero-visual {
+    min-height: 300px;
+  }
 
-      .hero {
-        padding: 65px 0;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .hero-visual {
-        min-height: 290px;
-      }
-    }
-
-    @media(max-width: 520px) {
-      .container {
-        width: 90%;
-      }
-
-      .nav-inner {
-        min-height: 68px;
-      }
-
-      .brand {
-        font-size: 20px;
-      }
-
-      .hero h1 {
-        font-size: 40px;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .section {
-        padding: 65px 0;
-      }
-    }
-  </style>
+  .section {
+    padding: 60px 0;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="#beranda" class="brand">UKHUWAH<span>.ID</span></a>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">UKHUWAH<span>.ID</span></a>
 
-      <div class="nav-menu">
-        <a href="#beranda">Beranda</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#program">Program</a>
-        <a href="#layanan">Fasilitas</a>
-        <button class="btn nav-login" onclick="bukaLogin()">Masuk</button>
+    <nav class="nav-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#program">Program</a>
+      <a href="#layanan">Fasilitas</a>
+    </nav>
+
+    <button class="btn" onclick="bukaLogin()">Masuk</button>
+  </div>
+</header>
+
+<main id="beranda">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">✦ RUANG KEBERSAMAAN</div>
+
+        <h1>
+          Bertumbuh Bersama,
+          <span>Membangun Ukhuwah.</span>
+        </h1>
+
+        <p>
+          Ruang belajar untuk membangun empati, memperkuat persaudaraan,
+          dan menciptakan lingkungan pertemanan yang positif serta bebas bullying.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn" onclick="bukaLogin()">Mulai Belajar →</button>
+          <a href="#tentang" class="btn btn-outline">Kenali Kami</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-circle"></div>
+        <div class="visual-content">
+          <div class="visual-icon">🤝</div>
+          <h3>Berbeda, Tetap Bersaudara</h3>
+          <p>Empati · Kepedulian · Kebersamaan</p>
+        </div>
       </div>
     </div>
-  </nav>
-
-  <main>
-    <header class="hero" id="beranda">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span></span>
-            RUANG KEBERSAMAAN
-          </div>
-
-          <h1>
-            Membangun Pertemanan yang
-            <span>Positif dan Bermakna.</span>
-          </h1>
-
-          <p class="hero-description">
-            Ruang pembelajaran untuk menumbuhkan empati,
-            membangun komunikasi positif, mencegah bullying,
-            dan memperkuat nilai ukhuwah dalam kehidupan sehari-hari.
-          </p>
-
-          <div class="hero-actions">
-            <button class="btn" onclick="bukaLogin()">Mulai Belajar →</button>
-            <a href="#tentang" class="btn btn-outline">Kenali UKHUWAH.ID</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="visual-content">
-            <div class="visual-icon">✦</div>
-            <h2>Berbeda, Bersama, Bermakna</h2>
-            <p>Menumbuhkan persaudaraan melalui sikap saling menghargai.</p>
-          </div>
-        </div>
-      </div>
-    </header>
- 
-    <!-- TENTANG UKHUWAH.ID -->
-    <section class="section" id="tentang">
-      <div class="container">
-        <div class="section-heading">
-          <small>TENTANG KAMI</small>
-          <h2>Menciptakan Lingkungan Pertemanan yang Lebih Baik</h2>
-          <p>
-            UKHUWAH.ID hadir sebagai ruang belajar untuk memahami,
-            mencegah, dan membangun kesadaran bersama terhadap perilaku
-            bullying melalui nilai empati dan ukhuwah.
-          </p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
-          <div style="background:var(--sage);padding:28px;border-radius:18px">
-            <div style="font-size:30px;margin-bottom:12px">♡</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Empati</h3>
-            <p style="color:var(--muted);font-size:13px">
-              Belajar memahami perasaan dan menghargai keadaan orang lain.
-            </p>
-          </div>
-
-          <div style="background:#fff;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:30px;margin-bottom:12px">✦</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Ukhuwah</h3>
-            <p style="color:var(--muted);font-size:13px">
-              Memperkuat persaudaraan melalui kepedulian dan kebersamaan.
-            </p>
-          </div>
-
-          <div style="background:var(--sage);padding:28px;border-radius:18px">
-            <div style="font-size:30px;margin-bottom:12px">☘</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Kepedulian</h3>
-            <p style="color:var(--muted);font-size:13px">
-              Membangun keberanian untuk menciptakan lingkungan bebas bullying.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROGRAM 8 MINGGU -->
-    <section class="section" id="program" style="background:var(--sage)">
-      <div class="container">
-        <div class="section-heading">
-          <small>PROGRAM PEMBELAJARAN</small>
-          <h2>Perjalanan Belajar Selama 8 Minggu</h2>
-          <p>
-            Setiap minggu menghadirkan pengalaman belajar untuk
-            membangun pertemanan yang sehat dan saling menghargai.
-          </p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px">
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 01</small>
-            <h3 style="color:var(--green);margin:10px 0">Mengenal Diri</h3>
-            <p style="font-size:13px;color:var(--muted)">Memahami diri, karakter, dan hubungan pertemanan.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 02</small>
-            <h3 style="color:var(--green);margin:10px 0">Mengenal Bullying</h3>
-            <p style="font-size:13px;color:var(--muted)">Memahami pengertian, bentuk, dan dampak bullying.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 03</small>
-            <h3 style="color:var(--green);margin:10px 0">Empati dan Kepedulian</h3>
-            <p style="font-size:13px;color:var(--muted)">Belajar memahami perasaan dan pengalaman orang lain.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 04</small>
-            <h3 style="color:var(--green);margin:10px 0">Komunikasi Positif</h3>
-            <p style="font-size:13px;color:var(--muted)">Mengembangkan komunikasi yang santun dan menghargai.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 05</small>
-            <h3 style="color:var(--green);margin:10px 0">Menghargai Perbedaan</h3>
-            <p style="font-size:13px;color:var(--muted)">Membangun hubungan yang inklusif dan saling menerima.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 06</small>
-            <h3 style="color:var(--green);margin:10px 0">Mencegah Bullying</h3>
-            <p style="font-size:13px;color:var(--muted)">Mengenali tindakan pencegahan dan dukungan bagi sesama.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 07</small>
-            <h3 style="color:var(--green);margin:10px 0">Membangun Ukhuwah</h3>
-            <p style="font-size:13px;color:var(--muted)">Menguatkan persaudaraan melalui tindakan nyata.</p>
-          </div>
-
-          <div style="background:white;padding:23px;border-radius:15px">
-            <small style="color:var(--gold);font-weight:800">MINGGU 08</small>
-            <h3 style="color:var(--green);margin:10px 0">Refleksi dan Komitmen</h3>
-            <p style="font-size:13px;color:var(--muted)">Merefleksikan pembelajaran dan membangun komitmen bersama.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
+  </section>
 </main>
 
-    <!-- FASILITAS PEMBELAJARAN -->
-    <section class="section" id="layanan">
-      <div class="container">
-        <div class="section-heading">
-          <small>FASILITAS PEMBELAJARAN</small>
-          <h2>Semua Kebutuhan Belajarmu dalam Satu Ruang</h2>
-          <p>Belajar, mengerjakan tugas, dan memantau perkembangan dalam satu platform.</p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px">
-
-          <div style="background:white;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:32px;margin-bottom:15px">📚</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Pembelajaran</h3>
-            <p style="font-size:13px;color:var(--muted)">Ikuti materi pembelajaran secara bertahap setiap minggu.</p>
-          </div>
-
-          <div style="background:white;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:32px;margin-bottom:15px">🗂️</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Perpustakaan Materi</h3>
-            <p style="font-size:13px;color:var(--muted)">Temukan dan pelajari materi yang tersedia dalam satu tempat.</p>
-          </div>
-
-          <div style="background:white;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:32px;margin-bottom:15px">📝</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Pengumpulan Tugas</h3>
-            <p style="font-size:13px;color:var(--muted)">Kumpulkan hasil belajar dan tugas mingguanmu.</p>
-          </div>
-
-          <div style="background:white;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:32px;margin-bottom:15px">✏️</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Kuis Mingguan</h3>
-            <p style="font-size:13px;color:var(--muted)">Uji pemahaman setelah mempelajari materi.</p>
-          </div>
-
-          <div style="background:white;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:32px;margin-bottom:15px">🌱</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Refleksi Diri</h3>
-            <p style="font-size:13px;color:var(--muted)">Kenali pengalaman dan perkembangan dirimu.</p>
-          </div>
-
-          <div style="background:white;padding:28px;border-radius:18px;box-shadow:var(--shadow)">
-            <div style="font-size:32px;margin-bottom:15px">📈</div>
-            <h3 style="color:var(--green);margin-bottom:8px">Progres Belajar</h3>
-            <p style="font-size:13px;color:var(--muted)">Pantau perjalanan pembelajaran selama delapan minggu.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- AJAKAN BERGABUNG -->
-    <section class="section" style="background:var(--green);text-align:center">
-      <div class="container">
-        <div style="max-width:700px;margin:auto">
-          <small style="color:var(--gold);font-weight:800;letter-spacing:2px">MARI BERTUMBUH BERSAMA</small>
-          <h2 style="font-family:'Playfair Display',serif;color:white;font-size:clamp(30px,4vw,43px);line-height:1.3;margin:15px 0">
-            Mulai Langkah Kecil untuk Pertemanan yang Lebih Baik
-          </h2>
-          <p style="color:var(--sage);font-size:14px;margin-bottom:25px">
-            Bersama UKHUWAH.ID, ciptakan lingkungan yang saling menghargai,
-            peduli, dan bebas dari bullying.
-          </p>
-          <button class="btn" style="background:var(--gold);color:var(--green)" onclick="bukaLogin()">
-            Mulai Sekarang →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer style="background:#102F28;color:var(--sage);padding:35px 0;text-align:center">
-      <div class="container">
-        <div style="font-size:23px;font-weight:800;color:white">
-          UKHUWAH<span style="color:var(--gold)">.ID</span>
-        </div>
-        <p style="font-size:13px;margin:8px 0">
-          Ruang Kebersamaan · Membangun Pertemanan Positif
-        </p>
-        <p style="font-size:12px;opacity:.7">© 2026 UKHUWAH.ID</p>
-      </div>
-    </footer>
-
-    <!-- POP-UP LOGIN SEMENTARA -->
-    <div id="loginModal" onclick="tutupJikaLuar(event)"
-      style="display:none;position:fixed;inset:0;background:rgba(10,30,25,.72);z-index:200;align-items:center;justify-content:center;padding:20px">
-
-      <div style="background:white;width:100%;max-width:420px;padding:32px;border-radius:20px;position:relative">
-        <button onclick="tutupLogin()" style="position:absolute;right:18px;top:12px;border:0;background:none;font-size:26px;cursor:pointer">×</button>
-
-        <h2 style="font-family:'Playfair Display',serif;color:var(--green);margin-bottom:8px">
-          Selamat Datang
-        </h2>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:22px">
-          Silakan masuk ke ruang belajar UKHUWAH.ID.
-        </p>
-
-        <form onsubmit="event.preventDefault();">
-          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:7px">Username</label>
-          <input type="text" placeholder="Masukkan username" required
-            style="width:100%;padding:13px;border:1px solid #dce4da;border-radius:9px;margin-bottom:15px">
-
-          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:7px">Password</label>
-          <input type="password" placeholder="Masukkan password" required
-            style="width:100%;padding:13px;border:1px solid #dce4da;border-radius:9px">
-
-          <button type="submit" class="btn" style="width:100%;margin-top:20px">
-            Masuk
-          </button>
-        </form>
-        <p style="font-size:11px;color:var(--muted);margin-top:13px">
-          Form ini masih berupa tampilan sementara dan belum terhubung ke sistem login.
-        </p>
-      </div>
+<!-- TENTANG UKHUWAH -->
+<section class="section" id="tentang">
+  <div class="container">
+    <div class="section-heading">
+      <small>TENTANG UKHUWAH.ID</small>
+      <h2>Membangun Lingkungan yang Saling Menghargai</h2>
+      <p>
+        UKHUWAH.ID menjadi ruang pembelajaran untuk menumbuhkan
+        kesadaran, empati, dan kepedulian dalam kehidupan bersama.
+      </p>
     </div>
 
-    <script>
-      function bukaLogin() {
-        document.getElementById('loginModal').style.display = 'flex';
-      }
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px">
+      <div style="padding:28px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:32px;margin-bottom:15px">💚</div>
+        <h3 style="color:var(--green-dark);margin-bottom:9px">Empati</h3>
+        <p style="font-size:13px;color:var(--muted)">Belajar memahami perasaan dan menghargai pengalaman orang lain.</p>
+      </div>
 
-      function tutupLogin() {
-        document.getElementById('loginModal').style.display = 'none';
-      }
+      <div style="padding:28px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:32px;margin-bottom:15px">🤝</div>
+        <h3 style="color:var(--green-dark);margin-bottom:9px">Ukhuwah</h3>
+        <p style="font-size:13px;color:var(--muted)">Menumbuhkan persaudaraan, kebersamaan, dan sikap saling menghormati.</p>
+      </div>
 
-      function tutupJikaLuar(event) {
-        if (event.target.id === 'loginModal') {
-          tutupLogin();
-        }
-      }
-    </script>
-  </body>
+      <div style="padding:28px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:32px;margin-bottom:15px">🌱</div>
+        <h3 style="color:var(--green-dark);margin-bottom:9px">Kepedulian</h3>
+        <p style="font-size:13px;color:var(--muted)">Mendorong tindakan positif untuk mencegah dan menghadapi bullying.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM 8 MINGGU -->
+<section class="section" id="program" style="background:var(--green-soft)">
+  <div class="container">
+    <div class="section-heading">
+      <small>PROGRAM PEMBELAJARAN</small>
+      <h2>Perjalanan Belajar Selama 8 Minggu</h2>
+      <p>
+        Ikuti pembelajaran secara bertahap untuk membangun
+        hubungan sosial yang sehat dan positif.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 01</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Mengenal Diri</h3>
+        <p style="font-size:13px;color:var(--muted)">Memahami diri, karakter, dan hubungan sosial.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 02</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Mengenal Bullying</h3>
+        <p style="font-size:13px;color:var(--muted)">Memahami bentuk, penyebab, dan dampak bullying.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 03</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Empati dan Kepedulian</h3>
+        <p style="font-size:13px;color:var(--muted)">Mengembangkan sikap peduli terhadap sesama.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 04</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Komunikasi Positif</h3>
+        <p style="font-size:13px;color:var(--muted)">Membangun komunikasi yang santun dan sehat.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 05</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Menghargai Perbedaan</h3>
+        <p style="font-size:13px;color:var(--muted)">Menghormati keberagaman dan pendapat orang lain.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 06</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Mencegah Bullying</h3>
+        <p style="font-size:13px;color:var(--muted)">Mengenali langkah pencegahan bullying.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 07</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Membangun Ukhuwah</h3>
+        <p style="font-size:13px;color:var(--muted)">Memperkuat persaudaraan dan kebersamaan.</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:15px;border-top:4px solid var(--green)">
+        <small style="color:var(--green);font-weight:800">MINGGU 08</small>
+        <h3 style="margin:9px 0;color:var(--green-dark)">Refleksi dan Komitmen</h3>
+        <p style="font-size:13px;color:var(--muted)">Mengevaluasi proses belajar dan membangun komitmen.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FASILITAS -->
+<section class="section" id="layanan">
+  <div class="container">
+    <div class="section-heading">
+      <small>FASILITAS PLATFORM</small>
+      <h2>Ruang Belajar dalam Satu Platform</h2>
+      <p>Berbagai fasilitas untuk mendukung perjalanan pembelajaran UKHUWAH.ID.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px">
+
+      <div style="padding:25px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:30px">📚</div>
+        <h3 style="margin:12px 0 7px;color:var(--green-dark)">Pembelajaran</h3>
+        <p style="font-size:13px;color:var(--muted)">Akses materi pembelajaran secara bertahap.</p>
+      </div>
+
+      <div style="padding:25px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:30px">🗂️</div>
+        <h3 style="margin:12px 0 7px;color:var(--green-dark)">Perpustakaan Materi</h3>
+        <p style="font-size:13px;color:var(--muted)">Temukan berbagai sumber belajar dalam satu tempat.</p>
+      </div>
+
+      <div style="padding:25px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:30px">📝</div>
+        <h3 style="margin:12px 0 7px;color:var(--green-dark)">Pengumpulan Tugas</h3>
+        <p style="font-size:13px;color:var(--muted)">Kumpulkan tugas sesuai kegiatan setiap minggu.</p>
+      </div>
+
+      <div style="padding:25px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:30px">✏️</div>
+        <h3 style="margin:12px 0 7px;color:var(--green-dark)">Kuis Mingguan</h3>
+        <p style="font-size:13px;color:var(--muted)">Uji pemahaman setelah mempelajari materi.</p>
+      </div>
+
+      <div style="padding:25px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:30px">💭</div>
+        <h3 style="margin:12px 0 7px;color:var(--green-dark)">Refleksi Diri</h3>
+        <p style="font-size:13px;color:var(--muted)">Tuliskan pengalaman dan pembelajaran yang diperoleh.</p>
+      </div>
+
+      <div style="padding:25px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)">
+        <div style="font-size:30px">📈</div>
+        <h3 style="margin:12px 0 7px;color:var(--green-dark)">Progres Belajar</h3>
+        <p style="font-size:13px;color:var(--muted)">Pantau perkembangan pembelajaranmu.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AJAKAN BERGABUNG -->
+<section style="background:var(--green-dark);padding:75px 0;text-align:center">
+  <div class="container" style="max-width:750px">
+    <div style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px">
+      BERTUMBUH BERSAMA
+    </div>
+
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;color:white;font-size:clamp(28px,4vw,40px);line-height:1.3;margin:16px 0">
+      Mulai Langkah Kecil, Ciptakan Perubahan Besar
+    </h2>
+
+    <p style="color:#DCEFE3;font-size:14px;margin-bottom:25px">
+      Mari membangun lingkungan yang penuh empati, kepedulian,
+      dan persaudaraan tanpa bullying.
+    </p>
+
+    <button class="btn" style="background:var(--gold);color:var(--green-dark)" onclick="bukaLogin()">
+      Mulai Sekarang →
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#10372B;color:#DCEFE3;padding:35px 0">
+  <div class="container" style="text-align:center">
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:23px;font-weight:800;color:white">
+      UKHUWAH<span style="color:var(--gold)">.ID</span>
+    </div>
+
+    <p style="font-size:13px;margin:8px 0">
+      Ruang Kebersamaan · Membangun Pertemanan Positif
+    </p>
+
+    <p style="font-size:12px;opacity:.7">
+      © 2026 UKHUWAH.ID
+    </p>
+  </div>
+</footer>
+
+<!-- POPUP LOGIN SEMENTARA -->
+<div id="loginModal" onclick="tutupJikaLuar(event)"
+style="display:none;position:fixed;inset:0;background:rgba(10,35,25,.7);z-index:200;align-items:center;justify-content:center;padding:20px">
+
+  <div style="background:white;width:100%;max-width:420px;padding:30px;border-radius:18px;position:relative">
+
+    <button onclick="tutupLogin()" style="position:absolute;right:16px;top:12px;border:0;background:none;font-size:25px;cursor:pointer">×</button>
+
+    <h2 style="color:var(--green-dark);margin-bottom:8px">Selamat Datang</h2>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">
+      Silakan masuk ke ruang belajar UKHUWAH.ID.
+    </p>
+
+    <form onsubmit="event.preventDefault()">
+      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Username</label>
+      <input type="text" placeholder="Masukkan username" required
+      style="width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;margin-bottom:15px">
+
+      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Password</label>
+      <input type="password" placeholder="Masukkan password" required
+      style="width:100%;padding:13px;border:1px solid var(--border);border-radius:8px">
+
+      <button type="submit" class="btn" style="width:100%;margin-top:18px">Masuk</button>
+    </form>
+
+    <p style="font-size:11px;color:var(--muted);margin-top:13px">
+      Tampilan login ini belum terhubung dengan sistem autentikasi.
+    </p>
+  </div>
+</div>
+
+<script>
+function bukaLogin() {
+  document.getElementById('loginModal').style.display = 'flex';
+}
+
+function tutupLogin() {
+  document.getElementById('loginModal').style.display = 'none';
+}
+
+function tutupJikaLuar(event) {
+  if (event.target.id === 'loginModal') {
+    tutupLogin();
+  }
+}
+</script>
+
+</body>
 </html>
