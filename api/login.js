@@ -33,7 +33,7 @@ export default async function handler(req, res) {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: 'Gagal menghubungkan ke server Apps Script.'
+      message: error.message
     });
   }
 }
