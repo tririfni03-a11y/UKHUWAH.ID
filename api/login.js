@@ -26,7 +26,12 @@ export default async function handler(req, res) {
       }
     );
 
-    const result = await response.json();
+    const responseText = await response.text();
+
+console.log('Status Apps Script:', response.status);
+console.log('Respons Apps Script:', responseText);
+
+const result = JSON.parse(responseText);
 
     return res.status(200).json(result);
 
