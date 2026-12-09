@@ -617,14 +617,12 @@ function prosesLogin(event) {
 
   if (result.responsePreview) {
     message.textContent = result.responsePreview;
-    return;
-  }
+   return;
+}
 
-  if (!result.success) {
-    throw new Error(result.message || 'Login gagal.');
-  }
-      throw new Error(result.message || 'Login gagal.');
-    }
+if (!result.success) {
+  throw new Error(result.message || 'Login gagal.');
+}
 
     sessionStorage.setItem('ukhuwahToken', result.token);
     sessionStorage.setItem('ukhuwahUsername', result.username);
