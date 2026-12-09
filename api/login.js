@@ -27,6 +27,11 @@ export default async function handler(req, res) {
     );
 
     const responseText = await response.text();
+    return res.status(200).json({
+  status: response.status,
+  contentType: response.headers.get('content-type'),
+  responsePreview: responseText.substring(0, 500)
+});
 
 console.log('Status Apps Script:', response.status);
 console.log('Respons Apps Script:', responseText);
