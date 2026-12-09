@@ -600,7 +600,7 @@ function prosesLogin(event) {
   message.style.color = '#718078';
   message.textContent = 'Sedang memeriksa akun...';
 
-  fetch(SCRIPT_URL, {
+  fetch('/api/login', {
     method: 'POST',
     headers: {
       'Content-Type': 'text/plain;charset=utf-8'
