@@ -612,8 +612,17 @@ function prosesLogin(event) {
     })
   })
   .then(response => response.json())
-  .then(result => {
-    if (!result.success) {
+.then(result => {
+  console.log('Hasil pemeriksaan API:', result);
+
+  if (result.responsePreview) {
+    message.textContent = result.responsePreview;
+    return;
+  }
+
+  if (!result.success) {
+    throw new Error(result.message || 'Login gagal.');
+  }
       throw new Error(result.message || 'Login gagal.');
     }
 
