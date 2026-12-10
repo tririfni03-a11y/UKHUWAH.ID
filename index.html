@@ -1271,6 +1271,91 @@ footer {
   }
 }
 
+/* ===== KARTU HIJAU HERO — PENYEMPURNAAN ===== */
+
+/* Hilangkan ikon tangan agar tidak menutupi tulisan */
+.hero-art-card .visual-icon {
+  display: none;
+}
+
+.hero-art-card .visual-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 30px auto 25px;
+  border: 1px solid rgba(231,216,174,.55);
+  background:
+    radial-gradient(circle, rgba(222,203,155,.25), transparent 68%),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 12px,
+      rgba(255,255,255,.08) 13px 14px,
+      transparent 15px 25px
+    );
+  box-shadow:
+    0 0 0 10px rgba(255,255,255,.045),
+    0 0 0 20px rgba(255,255,255,.025);
+}
+
+.hero-art-card .visual-circle::before {
+  content: "✦";
+  position: absolute;
+  color: #E2C991;
+  font-size: 55px;
+  text-shadow: 0 0 25px rgba(226,201,145,.5);
+}
+
+.hero-art-card .visual-circle::after {
+  content: "EMPATHY • CARE • RESPECT";
+  position: absolute;
+  top: 140px;
+  width: 230px;
+  color: #D7C69E;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* Hiasan geometris pada kartu */
+.hero-art-card {
+  background:
+    radial-gradient(circle at 10% 90%, rgba(205,181,128,.17), transparent 35%),
+    radial-gradient(circle at 90% 10%, rgba(205,181,128,.22), transparent 38%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 30px,
+      rgba(255,255,255,.025) 31px 32px,
+      transparent 33px 60px
+    ),
+    linear-gradient(145deg, #38664E, #173F32);
+}
+
+.hero-art-card::before {
+  content: "✧";
+  position: absolute;
+  top: 65px;
+  right: 27px;
+  color: #DCC38D;
+  font-size: 27px;
+  opacity: .8;
+}
+
+.hero-art-card::after {
+  content: "✦";
+  position: absolute;
+  bottom: 75px;
+  left: 25px;
+  color: #DCC38D;
+  font-size: 22px;
+  opacity: .7;
+}
+
+.hero-art-card .visual-content {
+  position: relative;
+  z-index: 2;
+}
+
 </style>
 
 </head>
