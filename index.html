@@ -710,6 +710,293 @@ footer {
   }
 }
 
+/* ===== HERO SECTION — UKHUWAH.ID ===== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 110px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(197,166,106,.13), transparent 28%),
+    linear-gradient(120deg, #F5F8F3 0%, #EAF2EA 55%, #F7F5EC 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #D7E5D8;
+  border-radius: 30px;
+  background: rgba(255,255,255,.75);
+  color: #648B72;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.hero h1 {
+  margin: 25px 0 20px;
+  color: #173F32;
+  font-size: clamp(38px, 5vw, 61px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  display: block;
+  color: #729477;
+}
+
+.hero-text > p {
+  max-width: 540px;
+  color: #68796D;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.hero .btn {
+  padding: 14px 24px;
+  border: 1px solid #285C45;
+  border-radius: 12px;
+  background: #285C45;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(40,92,69,.16);
+  transition: .25s ease;
+}
+
+.hero .btn:hover {
+  transform: translateY(-3px);
+  background: #194A36;
+}
+
+.hero .btn-outline {
+  border-color: #D5DFD4;
+  background: rgba(255,255,255,.65);
+  color: #285C45;
+  box-shadow: none;
+}
+
+.hero .btn-outline:hover {
+  background: white;
+}
+
+.hero-note {
+  margin-top: 32px;
+  color: #78877B;
+  font-size: 12px;
+}
+
+.hero-note span {
+  margin-right: 7px;
+  color: #B99A61;
+}
+
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+}
+
+.hero-art-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 370px);
+  min-height: 380px;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #315F49, #173F32);
+  box-shadow: 0 25px 60px rgba(25,68,49,.22);
+  color: white;
+}
+
+.art-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #DCE9D9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.art-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D2B77D;
+}
+
+.visual-circle {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  margin: 32px auto 22px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #76977A, #466E54);
+  box-shadow: 0 0 0 13px rgba(255,255,255,.06);
+}
+
+.visual-icon {
+  font-size: 67px;
+}
+
+.visual-content {
+  text-align: center;
+}
+
+.art-label {
+  color: #D8C18F;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.visual-content h3 {
+  margin: 10px 0;
+  color: white;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.visual-content p {
+  color: #D5E2D5;
+  font-size: 11px;
+}
+
+.art-decoration {
+  position: absolute;
+  right: 25px;
+  bottom: 15px;
+  color: #D8C18F;
+  font-size: 35px;
+  opacity: .7;
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(100,139,114,.2);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 420px;
+  height: 420px;
+}
+
+.orbit-two {
+  width: 490px;
+  height: 490px;
+  border-style: dashed;
+  opacity: .6;
+}
+
+.floating-note {
+  position: absolute;
+  z-index: 3;
+  right: -5px;
+  bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid #E4EADF;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 12px 30px rgba(30,65,45,.12);
+}
+
+.floating-note > span {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: #F2EBDD;
+  color: #A48650;
+}
+
+.floating-note strong,
+.floating-note small {
+  display: block;
+}
+
+.floating-note strong {
+  color: #285C45;
+  font-size: 12px;
+}
+
+.floating-note small {
+  margin-top: 4px;
+  color: #89948B;
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-visual {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-art-card {
+    width: 90%;
+  }
+
+  .floating-note {
+    right: 0;
+  }
+
+  .orbit-one {
+    width: 330px;
+    height: 330px;
+  }
+
+  .orbit-two {
+    width: 370px;
+    height: 370px;
+  }
+}
+
 </style>
 
 </head>
@@ -732,37 +1019,66 @@ footer {
 </header>
 
 <main id="beranda">
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">✦ RUANG KEBERSAMAAN</div>
+  
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">✦ RUANG KEBERSAMAAN</div>
 
-        <h1>
-          Bertumbuh Bersama,
-          <span>Membangun Ukhuwah.</span>
-        </h1>
+      <h1>
+        Bertumbuh Bersama,
+        <span>Membangun Ukhuwah.</span>
+      </h1>
 
-        <p>
-          Ruang belajar untuk membangun empati, memperkuat persaudaraan,
-          dan menciptakan lingkungan pertemanan yang positif serta bebas bullying.
-        </p>
+      <p>
+        Ruang belajar untuk membangun empati, memperkuat persaudaraan,
+        dan menciptakan lingkungan pertemanan yang positif serta bebas bullying.
+      </p>
 
-        <div class="hero-actions">
-          <button class="btn" onclick="bukaLogin()">Mulai Belajar →</button>
-          <a href="#tentang" class="btn btn-outline">Kenali Kami</a>
-        </div>
+      <div class="hero-actions">
+        <button class="btn" onclick="bukaLogin()">Mulai Belajar →</button>
+        <a href="#tentang" class="btn btn-outline">Kenali Kami</a>
       </div>
 
-      <div class="hero-visual">
-        <div class="visual-circle"></div>
-        <div class="visual-content">
+      <div class="hero-note">
+        <span>✦</span> Belajar peduli, tumbuh bersama, saling menghargai.
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+
+      <div class="hero-art-card">
+        <div class="art-top">
+          <span class="art-dot"></span>
+          <span>UKHUWAH.ID</span>
+        </div>
+
+        <div class="visual-circle">
           <div class="visual-icon">🤝</div>
-          <h3>Berbeda, Tetap Bersaudara</h3>
+        </div>
+
+        <div class="visual-content">
+          <span class="art-label">BERSAMA LEBIH BERMAKNA</span>
+          <h3>Berbeda,<br> Tetap Bersaudara.</h3>
           <p>Empati · Kepedulian · Kebersamaan</p>
+        </div>
+
+        <div class="art-decoration">✦</div>
+      </div>
+
+      <div class="floating-note">
+        <span>✦</span>
+        <div>
+          <strong>Ruang Positif</strong>
+          <small>Untuk semua, tanpa bullying</small>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
 </main>
 
 <!-- TENTANG UKHUWAH -->
