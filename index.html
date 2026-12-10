@@ -997,6 +997,83 @@ footer {
   }
 }
 
+/* ===== MOTIF LATAR HERO UKHUWAH.ID ===== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #EDF4EC;
+  background-image:
+    radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.95), transparent 38%),
+    radial-gradient(ellipse at 85% 80%, rgba(190,210,187,.55), transparent 38%),
+    linear-gradient(135deg, #F4F7EF, #E5EFE5);
+}
+
+/* Motif geometris berulang */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .48;
+  background-image:
+    radial-gradient(circle, rgba(69,112,79,.22) 1.2px, transparent 1.8px),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 23px,
+      rgba(91,128,94,.08) 24px 25px,
+      transparent 26px 48px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 23px,
+      rgba(91,128,94,.08) 24px 25px,
+      transparent 26px 48px
+    );
+  background-size: 28px 28px, 68px 68px, 68px 68px;
+  mask-image: linear-gradient(90deg, black, transparent 75%);
+}
+
+/* Ornamen lingkaran besar */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 540px;
+  height: 540px;
+  right: -180px;
+  top: -230px;
+  border: 1px solid rgba(174,145,91,.28);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px rgba(174,145,91,.045),
+    0 0 0 48px rgba(174,145,91,.035),
+    0 0 0 72px rgba(174,145,91,.025);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-art-card {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(205,181,128,.22), transparent 35%),
+    linear-gradient(145deg, #38664E, #173F32);
+}
+
+@media (max-width: 600px) {
+  .hero::after {
+    width: 340px;
+    height: 340px;
+    right: -190px;
+    top: -130px;
+  }
+}
+
 </style>
 
 </head>
