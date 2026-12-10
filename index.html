@@ -603,6 +603,113 @@ footer {
     padding: 12px 0;
   }
 }
+  
+/* ===== PROGRAM CARDS — UKHUWAH.ID ===== */
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.program-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 245px;
+  padding: 27px 23px;
+  border: 1px solid #DFEAE1;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #FFFFFF, #F0F6F0);
+  box-shadow: 0 10px 28px rgba(18, 63, 53, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.program-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #648B72, #C5A66A);
+}
+
+.program-card::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: -45px;
+  bottom: -50px;
+  border-radius: 50%;
+  background: rgba(100, 139, 114, .09);
+}
+
+.program-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 17px 35px rgba(18, 63, 53, .13);
+}
+
+.program-number {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 19px;
+  border-radius: 14px;
+  background: #E5EFE6;
+  color: #285C45;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.program-card:nth-child(3n+2) .program-number {
+  background: #F2EBDD;
+  color: #927343;
+}
+
+.program-card:nth-child(3n) .program-number {
+  background: #E5EBE7;
+  color: #496B5A;
+}
+
+.program-card small {
+  color: #648B72;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.program-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 9px 0;
+  color: #123F35;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.program-card p {
+  position: relative;
+  z-index: 1;
+  color: #738078;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 950px) {
+  .program-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .program-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 
 </head>
