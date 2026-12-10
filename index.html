@@ -1959,6 +1959,7 @@ style="display:none;position:fixed;inset:0;background:rgba(10,35,25,.7);z-index:
   
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMiFbtONJR6jN2xtTz6u6ftWAfn6PEwS1GxEuW_rbcEv3yTURUiHjsHV6pEss1hOT6/exec';
 
+
 function prosesLogin(event) {
   event.preventDefault();
 
@@ -1980,18 +1981,21 @@ function prosesLogin(event) {
       password: password
     })
   })
-  .then(response => response.json())
-.then(result => {
-  console.log('Hasil pemeriksaan API:', result);
+  .then(async response => {
+    const result = await response.json();
 
-  if (result.responsePreview) {
-    message.textContent = result.responsePreview;
-   return;
-}
+    if (!response.ok) {
+      throw new Error(result.message || 'Terjadi kesalahan pada server.');
+    }
 
-if (!result.success) {
-  throw new Error(result.message || 'Login gagal.');
-}
+    return result;
+  })
+  .then(result => {
+    console.log('Hasil pemeriksaan API:', result);
+
+    if (!result.success) {
+      throw new Error(result.message || 'Login gagal.');
+    }
 
     sessionStorage.setItem('ukhuwahToken', result.token);
     sessionStorage.setItem('ukhuwahUsername', result.username);
@@ -1999,8 +2003,11 @@ if (!result.success) {
 
     message.style.color = '#267653';
     message.textContent = 'Login berhasil.';
+
   })
   .catch(error => {
+    console.error('Kesalahan login:', error);
+
     message.style.color = '#c0392b';
     message.textContent = error.message || 'Terjadi kesalahan.';
   });
