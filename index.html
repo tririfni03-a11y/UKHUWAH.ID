@@ -1554,6 +1554,42 @@ footer {
   }
 }
 
+/* ===== JARAK IKON TANGAN ===== */
+
+.hero-visual::before {
+  left: calc(50% - 375px);
+  top: 50%;
+}
+
+.hero-visual::after {
+  right: calc(50% - 375px);
+  top: 50%;
+}
+
+/* Ikon tambahan di sebelah kanan */
+@media (min-width: 701px) {
+  .hero-visual {
+    overflow: visible;
+  }
+
+  .hero-visual .floating-note {
+    right: calc(50% - 375px);
+    bottom: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-visual::before {
+    left: 2px;
+    top: 8%;
+  }
+
+  .hero-visual::after {
+    right: 2px;
+    top: 8%;
+  }
+}
+
 </style>
 
 </head>
