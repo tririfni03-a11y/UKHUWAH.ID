@@ -430,6 +430,179 @@ a:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+  /* ===== UKHUWAH.ID — MODERN ELEGANT EMERALD ===== */
+
+:root {
+  --green-dark: #123F35;
+  --green-deep: #1C5144;
+  --green: #648B72;
+  --green-light: #DCE9DE;
+  --green-soft: #E8F0E9;
+  --lime: #B7CDB4;
+  --gold: #C5A66A;
+  --gold-light: #E7D8B8;
+  --white: #FFFFFF;
+  --text: #243A31;
+  --muted: #738078;
+  --border: #E3E9E2;
+  --shadow: 0 12px 32px rgba(18, 63, 53, 0.08);
+  --glow: 0 0 16px rgba(197, 166, 106, 0.15);
+}
+
+body {
+  background: #FAFBF8;
+  color: var(--text);
+}
+
+.navbar {
+  background: linear-gradient(120deg, #123F35, #1C5144);
+  border-bottom: 1px solid rgba(197, 166, 106, 0.35);
+}
+
+.logo span {
+  color: var(--gold-light);
+}
+
+.nav-links a {
+  color: #E5EEE7;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold-light);
+}
+
+.btn {
+  background: linear-gradient(135deg, #648B72, #4E765F);
+  color: #FFFFFF;
+  border: 1px solid rgba(197, 166, 106, 0.55);
+  box-shadow: 0 5px 16px rgba(18, 63, 53, 0.16);
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #75977E, #587D65);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: #FFFFFF;
+  background: transparent;
+}
+
+.hero {
+  background: linear-gradient(125deg, #123F35, #1C5144);
+}
+
+.hero h1 span {
+  color: var(--gold-light);
+}
+
+.eyebrow {
+  background: rgba(232, 240, 233, 0.12);
+  color: #E7D8B8;
+  border: 1px solid rgba(197, 166, 106, 0.35);
+}
+
+.hero-visual {
+  background: linear-gradient(145deg, #214F42, #123F35);
+  border: 1px solid rgba(197, 166, 106, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+}
+
+.visual-icon {
+  background: rgba(232, 240, 233, 0.12);
+  border: 1px solid rgba(197, 166, 106, 0.3);
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+.section {
+  background: #FAFBF8;
+}
+
+#tentang .container > div[style*="grid-template-columns"] > div,
+#layanan .container > div[style*="grid-template-columns"] > div,
+#program .container > div[style*="grid-template-columns"] > div {
+  background: linear-gradient(145deg, #FFFFFF, #F5F8F4) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(18, 63, 53, 0.06) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#tentang .container > div[style*="grid-template-columns"] > div:hover,
+#layanan .container > div[style*="grid-template-columns"] > div:hover,
+#program .container > div[style*="grid-template-columns"] > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(18, 63, 53, 0.11) !important;
+}
+
+#tentang .container > div[style*="grid-template-columns"] > div h3,
+#layanan .container > div[style*="grid-template-columns"] > div h3,
+#program .container > div[style*="grid-template-columns"] > div h3 {
+  color: var(--green-dark) !important;
+}
+
+#tentang .container > div[style*="grid-template-columns"] > div p,
+#layanan .container > div[style*="grid-template-columns"] > div p,
+#program .container > div[style*="grid-template-columns"] > div p {
+  color: var(--muted) !important;
+}
+
+#tentang .container > div[style*="grid-template-columns"] > div > div,
+#layanan .container > div[style*="grid-template-columns"] > div > div {
+  border-color: rgba(197, 166, 106, 0.35);
+}
+
+#program {
+  background: var(--green-soft) !important;
+}
+
+#program .container > div[style*="grid-template-columns"] > div {
+  border-top: 3px solid var(--green) !important;
+}
+
+#program .container > div[style*="grid-template-columns"] > div:nth-child(3n+2) {
+  border-top-color: var(--gold) !important;
+}
+
+#program .container > div[style*="grid-template-columns"] > div:nth-child(3n) {
+  border-top-color: #A9BDAA !important;
+}
+
+section[style*="background:var(--green-dark)"] {
+  background: linear-gradient(125deg, #123F35, #1C5144) !important;
+  border-top: 1px solid rgba(197, 166, 106, 0.35);
+}
+
+footer {
+  background: #102F28 !important;
+  border-top: 1px solid rgba(197, 166, 106, 0.3);
+}
+
+#loginModal .card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .navbar {
+    padding: 12px 0;
+  }
+}
 </style>
 
 </head>
