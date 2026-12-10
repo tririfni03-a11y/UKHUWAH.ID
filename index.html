@@ -1494,6 +1494,66 @@ footer {
   }
 }
 
+/* ===== IKON TANGAN DI KIRI DAN KANAN KOTAK ===== */
+
+.hero-art-card .visual-icon {
+  display: none;
+}
+
+.hero-visual::before {
+  content: "🤝";
+  position: absolute;
+  z-index: 5;
+  left: calc(50% - 335px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-12deg);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid #D9E5D6;
+  border-radius: 23px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 28px rgba(30,65,45,.12);
+  font-size: 38px;
+}
+
+.hero-visual::after {
+  content: "🤝";
+  position: absolute;
+  z-index: 5;
+  right: calc(50% - 335px);
+  top: 50%;
+  transform: translateY(-50%) rotate(12deg);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid #E9DFC9;
+  border-radius: 23px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 28px rgba(30,65,45,.12);
+  font-size: 38px;
+}
+
+@media (max-width: 700px) {
+  .hero-visual::before {
+    left: 0;
+    top: 12%;
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+
+  .hero-visual::after {
+    right: 0;
+    top: 12%;
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+}
+
 </style>
 
 </head>
