@@ -1182,6 +1182,95 @@ footer {
   }
 }
 
+/* ===== PERBAIKAN HERO DAN ORNAMEN ===== */
+
+/* Hilangkan ikon besar yang mengganggu tulisan */
+.hero-art-card .visual-circle {
+  width: 105px;
+  height: 105px;
+  margin: 25px auto 18px;
+}
+
+.hero-art-card .visual-icon {
+  font-size: 43px;
+}
+
+/* Tambahkan dekorasi di sekeliling Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-grid::before,
+.hero-grid::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-grid::before {
+  content: "✦  ✧  ✦";
+  top: 35px;
+  left: 3%;
+  color: #B99A61;
+  font-size: 27px;
+  letter-spacing: 15px;
+  opacity: .7;
+}
+
+.hero-grid::after {
+  content: "♡  ✧  ♡";
+  right: 3%;
+  top: 45px;
+  color: #729477;
+  font-size: 25px;
+  letter-spacing: 12px;
+  opacity: .65;
+}
+
+/* Ornamen pesan positif di kiri dan kanan kartu */
+.hero-visual {
+  isolation: isolate;
+}
+
+.hero-visual .hero-art-card {
+  z-index: 2;
+}
+
+.hero-visual .floating-note {
+  z-index: 4;
+}
+
+@media (min-width: 851px) {
+  .hero-visual::before {
+    left: calc(50% - 290px);
+    top: 100px;
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    font-size: 30px;
+  }
+
+  .hero-visual::after {
+    right: calc(50% - 295px);
+    top: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-grid::before {
+    left: 2%;
+    top: 5px;
+    font-size: 17px;
+  }
+
+  .hero-grid::after {
+    right: 2%;
+    top: 8px;
+    font-size: 17px;
+  }
+}
+
 </style>
 
 </head>
