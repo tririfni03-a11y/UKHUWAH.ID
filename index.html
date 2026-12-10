@@ -1422,6 +1422,78 @@ footer {
   }
 }
 
+/* ===== KOTAK UKHUWAH.ID LEBIH LEBAR ===== */
+
+.hero-art-card {
+  width: min(100%, 560px);
+  min-height: 390px;
+  padding: 30px 42px;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  column-gap: 30px;
+}
+
+.hero-art-card .art-top {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin-bottom: 15px;
+}
+
+.hero-art-card .visual-circle {
+  grid-column: 1;
+  grid-row: 2;
+  width: 145px;
+  height: 145px;
+  margin: 0 auto;
+}
+
+.hero-art-card .visual-content {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: left;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-art-card .visual-circle::after {
+  display: none;
+}
+
+.hero-art-card .visual-content h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+
+.hero-art-card .visual-content p {
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .hero-art-card {
+    width: 100%;
+    min-height: 350px;
+    padding: 25px 20px;
+    grid-template-columns: 105px 1fr;
+    column-gap: 15px;
+  }
+
+  .hero-art-card .visual-circle {
+    width: 95px;
+    height: 95px;
+  }
+
+  .hero-art-card .visual-content h3 {
+    font-size: 20px;
+  }
+
+  .hero-art-card .visual-content p {
+    font-size: 10px;
+  }
+}
+
 </style>
 
 </head>
