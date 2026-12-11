@@ -1872,11 +1872,15 @@ footer {
 }
 
 /* MATIKAN SEMUA DEKORASI LAMA */
-.hero-visual,
+.hero-visual:not(.hero-characters),
 .hero-orbit,
 .hero-art-card,
 .floating-note {
   display: none !important;
+}
+
+.hero-characters {
+  display: flex !important;
 }
 
 /* TEKS TETAP DI TENGAH */
@@ -1940,6 +1944,153 @@ footer {
   object-fit: contain;
   animation: none;
 }
+  /* ANIMASI TOKOH MAHASISWA */
+.hero-characters {
+  position: relative;
+  overflow: visible;
+}
+
+.character-scene {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 400px;
+}
+
+.hero-character {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  animation: gerakMahasiswa 3s ease-in-out infinite;
+}
+
+@keyframes gerakMahasiswa {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-character {
+    animation: none;
+  }
+}
+  /* HERO — SIMETRIS DAN GERAK LEMBUT */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  animation: heroBackground 12s ease-in-out infinite alternate;
+}
+
+.hero-grid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+}
+
+.hero-text {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-text > p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions,
+.hero-note {
+  justify-content: center;
+}
+
+.hero-visual {
+  display: none !important;
+}
+
+.hero-characters {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-character {
+  animation: karakterLembut 4s ease-in-out infinite;
+}
+
+@keyframes karakterLembut {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes heroBackground {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero-character {
+    animation: none !important;
+  }
+}
+  /* AKSEN HERO SIMETRIS */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 12% 50%,
+      rgba(230, 242, 218, 0.48),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 88% 50%,
+      rgba(230, 242, 218, 0.48),
+      transparent 28%
+    );
+  animation: aksenHero 7s ease-in-out infinite alternate;
+}
+
+@keyframes aksenHero {
+  from {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::after {
+    animation: none;
+  }
+}
 </style>
 
 </head>
@@ -1988,15 +2139,6 @@ footer {
       </div>
     </div>
 
-  <div class="hero-visual hero-characters">
-  <div class="character-scene">
-    <img
-      src="URL_GAMBAR_TOKOH_TRANSPARAN"
-      alt="Mahasiswa di lingkungan kampus Islam sedang memperlihatkan perilaku bullying berupa ejekan dan pengucilan"
-      class="hero-character"
-    >
-  </div>
-</div>
   </div>
 </section>
 
