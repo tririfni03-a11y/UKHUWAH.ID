@@ -2100,20 +2100,32 @@ footer {
     animation: none;
   }
 }
-  /* FOTO ADEGAN BULLYING */
+ /* HERO BACKGROUND FOTO BULLYING */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  overflow: hidden;
+}
+
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background:
     linear-gradient(
-      rgba(190, 207, 185, 0.42),
-      rgba(190, 207, 185, 0.55)
+      rgba(190, 207, 185, 0.48),
+      rgba(190, 207, 185, 0.58)
     ),
     url("https://umsida.ac.id/wp-content/uploads/2024/10/verbal-bullying-Dall-E-2.png")
     center 40% / cover no-repeat;
   pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
 }
 </style>
 
