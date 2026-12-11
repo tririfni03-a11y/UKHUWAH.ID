@@ -2131,57 +2131,38 @@ footer {
   display: block !important;
 }
 
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      rgba(5, 48, 39, 0.28),
+      rgba(5, 48, 39, 0.32)
+    ),
+    url("https://raw.githubusercontent.com/tririfni03-a11y/UKHUWAH.ID/main/bullying-campus.jpg.jpeg")
+    center 40% / cover no-repeat !important;
+}
+
+.hero h1 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero p,
+.hero-note {
+  color: #ffffff !important;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.hero::before {
+  display: block !important;
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;
 }
-</style>
-
-</head>
-
-<body>
-
-<header class="navbar">
-  <div class="container nav-inner">
-    <a href="#" class="logo">UKHUWAH<span>.ID</span></a>
-
-    <nav class="nav-links">
-      <a href="#beranda">Beranda</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#program">Program</a>
-      <a href="#layanan">Fasilitas</a>
-    </nav>
-
-    <button class="btn" onclick="bukaLogin()">Masuk</button>
-  </div>
-</header>
-
-<main id="beranda">
-  
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <div class="eyebrow">✦ RUANG KEBERSAMAAN</div>
-
-      <h1>
-        Bertumbuh Bersama,
-        <span>Membangun Ukhuwah.</span>
-      </h1>
-
-      <p>
-        Ruang belajar untuk membangun empati, memperkuat persaudaraan,
-        dan menciptakan lingkungan pertemanan yang positif serta bebas bullying.
-      </p>
-
-      <div class="hero-actions">
-        <button class="btn" onclick="bukaLogin()">Mulai Belajar →</button>
-        <a href="#tentang" class="btn btn-outline">Kenali Kami</a>
-      </div>
-
-      <div class="hero-note">
-        <span>✦</span> Belajar peduli, tumbuh bersama, saling menghargai.
-      </div>
-    </div>
 
   </div>
 </section>
