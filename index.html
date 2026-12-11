@@ -1909,6 +1909,37 @@ footer {
 .hero-visual::after {
   animation: none !important;
 }
+  /* ADEGAN TOKOH MAHASISWA */
+.hero-characters {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 400px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  overflow: visible;
+}
+
+.character-scene {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-character {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  animation: none;
+}
 </style>
 
 </head>
@@ -1957,37 +1988,15 @@ footer {
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-orbit orbit-one"></div>
-      <div class="hero-orbit orbit-two"></div>
-
-      <div class="hero-art-card">
-        <div class="art-top">
-          <span class="art-dot"></span>
-          <span>UKHUWAH.ID</span>
-        </div>
-
-        <div class="visual-circle">
-          <div class="visual-icon">🤝</div>
-        </div>
-
-        <div class="visual-content">
-          <span class="art-label">BERSAMA LEBIH BERMAKNA</span>
-          <h3>Berbeda,<br> Tetap Bersaudara.</h3>
-          <p>Empati · Kepedulian · Kebersamaan</p>
-        </div>
-
-        <div class="art-decoration">✦</div>
-      </div>
-
-      <div class="floating-note">
-        <span>✦</span>
-        <div>
-          <strong>Ruang Positif</strong>
-          <small>Untuk semua, tanpa bullying</small>
-        </div>
-      </div>
-    </div>
+  <div class="hero-visual hero-characters">
+  <div class="character-scene">
+    <img
+      src="URL_GAMBAR_TOKOH_TRANSPARAN"
+      alt="Mahasiswa di lingkungan kampus Islam sedang memperlihatkan perilaku bullying berupa ejekan dan pengucilan"
+      class="hero-character"
+    >
+  </div>
+</div>
   </div>
 </section>
 
