@@ -1789,6 +1789,126 @@ footer {
     font-size: clamp(34px, 8vw, 48px);
   }
 }
+  /* HERO: BACKGROUND TETAP DIAM */
+.hero {
+  animation: none !important;
+  transform: none !important;
+}
+
+.hero::before {
+  animation: none !important;
+  transform: none !important;
+  background-attachment: scroll;
+}
+
+.hero::after {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* MATIKAN GERAKAN ELEMEN DEKORATIF */
+.hero-orbit,
+.hero-art-card,
+.floating-note {
+  animation: none !important;
+  transform: none !important;
+}
+  /* HILANGKAN DEKORASI HERO LAMA */
+.hero-visual {
+  display: none !important;
+}
+
+/* POSISI TEKS HERO DI TENGAH */
+.hero-grid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  grid-template-columns: 1fr !important;
+  text-align: center;
+}
+
+.hero-text {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-actions,
+.hero-note {
+  justify-content: center;
+}
+  /* OVERLAY SAGE GREEN LEMBUT */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #b8c9b5;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      rgba(190, 207, 185, 0.62),
+      rgba(190, 207, 185, 0.72)
+    ),
+    url("GANTI_DENGAN_URL_FOTO_KAMPUS")
+    center 40% / cover no-repeat;
+  pointer-events: none;
+}
+
+.hero::after {
+  display: none !important;
+}
+  /* HERO FINAL — BACKGROUND STATIS */
+.hero,
+.hero::before,
+.hero::after {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* MATIKAN SEMUA DEKORASI LAMA */
+.hero-visual,
+.hero-orbit,
+.hero-art-card,
+.floating-note {
+  display: none !important;
+}
+
+/* TEKS TETAP DI TENGAH */
+.hero-grid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.hero-text {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-text > p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions,
+.hero-note {
+  justify-content: center;
+}
+
+/* HILANGKAN EFEK GERAKAN IKON LAMA */
+.visual-icon,
+.hero-visual::before,
+.hero-visual::after {
+  animation: none !important;
+}
 </style>
 
 </head>
