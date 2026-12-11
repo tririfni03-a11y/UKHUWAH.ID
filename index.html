@@ -2107,14 +2107,23 @@ footer {
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   background:
     linear-gradient(
-      rgba(190, 207, 185, 0.48),
-      rgba(190, 207, 185, 0.58)
+      rgba(5, 48, 39, 0.68),
+      rgba(5, 48, 39, 0.72)
     ),
-    url("https://images.pexels.com/photos/6147156/pexels-photo-6147156.jpeg?cs=srgb&dl=pexels-keira-burton-6147156.jpg&fm=jpg")
+    url("https://images.pexels.com/photos/6147156/pexels-photo-6147156.jpeg")
     center 40% / cover no-repeat !important;
-  overflow: hidden;
+}
+
+.hero h1 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.hero p {
+  color: #f3f5ee !important;
 }
 
 .hero::before {
