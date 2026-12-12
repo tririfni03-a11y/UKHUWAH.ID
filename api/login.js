@@ -36,6 +36,8 @@ export default async function handler(req, res) {
 
     console.log('Status Apps Script:', response.status);
     console.log('Respons Apps Script:', responseText.substring(0, 500));
+    console.log('URL akhir Apps Script:', response.url);
+console.log('Dialihkan:', response.redirected);
 
     let result;
 
