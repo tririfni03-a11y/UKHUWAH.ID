@@ -47,10 +47,14 @@ console.log('Dialihkan:', response.redirected);
       console.error('Respons bukan JSON:', parseError);
 
       return res.status(502).json({
-        success: false,
-        message: 'Respons Apps Script bukan JSON.',
-        detail: responseText.substring(0, 300)
-      });
+  success: false,
+  message: 'Respons Apps Script bukan JSON.',
+  detail: responseText.substring(0, 300),
+  status: response.status,
+  finalUrl: response.url,
+  redirected: response.redirected,
+  contentType: response.headers.get('content-type')
+});
     }
 
     return res.status(200).json(result);
